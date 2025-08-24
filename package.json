@@ -1,0 +1,26 @@
+{
+  "name": "student-guider",
+  "version": "1.0.0",
+  "description": "Student Guider is a comprehensive web platform designed to help university students easily access academic resources such as slides,\r pre-exams, lectures, books, solutions, exam programs, and lab materials — all in one centralized site.\r The platform eliminates the need to search across multiple faculty sites, shared drives, or social groups, providing a streamlined and\r user-friendly experience for all majors",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon api/index.js",
+    "start": "node api/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fares-Nedal-20/student-guider.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Fares-Nedal-20/student-guider/issues"
+  },
+  "homepage": "https://github.com/Fares-Nedal-20/student-guider#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }
+}
