@@ -21,7 +21,7 @@ const userSchema = mongoose.Schema(
       default:
         "https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3407.jpg?semt=ais_incoming&w=740&q=80",
     },
-    roles: {
+    role: {
       type: String,
       enum: ["student", "content_contributor", "admin"],
       default: "student",

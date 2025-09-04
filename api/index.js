@@ -6,6 +6,8 @@ import authRoutes from "./routes/auth.route.js";
 const app = express();
 dotenv.config({ quiet: true });
 
+app.use(express.json());
+
 mongoose
   .connect(process.env.MONGO_DB_URI)
   .then(() => {
