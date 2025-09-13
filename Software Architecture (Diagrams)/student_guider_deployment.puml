@@ -1,0 +1,63 @@
+
+@startuml
+title Student Guider - Deployment Diagram (Three-Tier + External Services)
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+' Nodes
+node "Client Device" as Client {
+  artifact "Web Browser\n(Desktop/Mobile)" as Browser
+}
+
+node "CDN / Static Hosting" as CDN {
+  artifact "React Static Assets\n(HTML/CSS/JS)" as ReactApp
+}
+
+node "Application Tier" as App {
+  [Node.js API (Express)] as API
+  [Auth Service (JWT)] as Auth
+  [Notifications Service] as Notif
+  [Moderation Service] as Mod
+}
+
+node "Data Tier" as Data {
+  database "MongoDB Cluster" as Mongo
+  folder "Object Storage\n(Uploads)" as Storage
+  [Backup Service] as Backup
+}
+
+node "External Services" as Ext {
+  [Email Service] as Email
+  [Virus Scan Engine] as AV
+  [Originality/Duplicate Check] as Dupe
+}
+
+' Connections
+Browser --> ReactApp : HTTPS GET\n(static files)
+ReactApp --> API : HTTPS REST
+API --> Auth : Issue/verify JWT
+API --> Mongo : CRUD (resources/users)\nTLS
+API --> Storage : Upload/Download files
+API --> Notif : create in-app notifications
+API --> Mod : queue uploads/reports
+Mod --> Mongo
+Mod --> Storage
+Mod --> Dupe : check similarity
+API --> Email : send verification/alerts
+API --> AV : scan uploaded files
+Backup --> Mongo : nightly backups
+Backup --> Storage : backup objects
+
+' Notes
+note right of API
+- Rate limiting & input validation
+- RBAC enforcement
+end note
+
+note bottom of Mongo
+- Daily encrypted backups
+- 30-day retention
+end note
+
+@enduml

@@ -1,0 +1,76 @@
+
+@startuml
+title Student Guider - Use Case Diagram
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+actor "Student" as Student
+actor "Contributor / Uploader" as Uploader
+actor "Admin / Moderator" as Admin
+
+rectangle "Student Guider System" as System {
+  (Register) as UC_Register
+  (Login) as UC_Login
+  (Manage Profile) as UC_Profile
+  (Browse / Search Resources) as UC_Search
+  (Filter & Sort Results) as UC_Filter
+  (View Resource Details) as UC_View
+  (Download Resource) as UC_Download
+  (Rate Resource) as UC_Rate
+  (Comment on Resource) as UC_Comment
+  (Report Inappropriate/Duplicate) as UC_Report
+  (Favorite Course/Resource) as UC_Favorite
+  (Receive Notifications) as UC_Notify
+
+  (Upload Resource) as UC_Upload
+  (Edit/Delete Own Upload) as UC_EditDel
+
+  (Moderate Uploads & Reports) as UC_Moderate
+  (Manage Users & Roles) as UC_Roles
+  (Backup & Restore) as UC_Backup
+  (View Analytics/Dashboard) as UC_Analytics
+
+  (Originality / Duplicate Check) as UC_DupeCheck
+  (Virus/Malware Scan) as UC_VirusScan
+}
+
+' Student interactions
+Student --> UC_Register
+Student --> UC_Login
+Student --> UC_Profile
+Student --> UC_Search
+Student --> UC_Filter
+Student --> UC_View
+Student --> UC_Download
+Student --> UC_Rate
+Student --> UC_Comment
+Student --> UC_Report
+Student --> UC_Favorite
+Student --> UC_Notify
+
+' Contributor interactions
+Uploader --> UC_Upload
+Uploader --> UC_EditDel
+
+' Admin interactions
+Admin --> UC_Moderate
+Admin --> UC_Roles
+Admin --> UC_Backup
+Admin --> UC_Analytics
+
+' System-level includes/extends
+UC_Upload --> UC_VirusScan : <<include>>
+UC_Upload --> UC_DupeCheck : <<include>>
+UC_Moderate .> UC_Upload : reviews
+UC_View <.. UC_Search : <<extend>>
+UC_Filter <.. UC_Search : <<extend>>
+UC_Rate <.. UC_View : <<extend>>
+UC_Comment <.. UC_View : <<extend>>
+UC_Download <.. UC_View : <<extend>>
+UC_Report <.. UC_View : <<extend>>
+UC_Notify <.. UC_Favorite : <<extend>>
+
+@enduml
