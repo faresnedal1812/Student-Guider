@@ -2,6 +2,7 @@ import User from "./../models/user.model.js";
 import bcryptjs from "bcryptjs";
 import jwt from "jsonwebtoken";
 import validator from "validator";
+import { errorHandler } from "../utils/error.js";
 
 export const test = (req, res, next) => {
   res.json({ message: "test api route is working" });
@@ -17,38 +18,36 @@ export const signup = async (req, res, next) => {
     email === "" ||
     password === ""
   ) {
-    return res.status(400).json({ message: "All fields are required!" });
+    return next(errorHandler(400, "All fields are required!"));
   }
 
   if (username) {
     if (username.length < 8) {
-      return res
-        .status(400)
-        .json({ message: "Username must be 8 characters at least!" });
+      return next(errorHandler(400, "Username must be 8 characters at least!"));
     }
   }
 
   if (email) {
     if (!validator.isEmail(email)) {
-      return res.status(400).json({ message: "Invalid email format!" });
+      return next(errorHandler(400, "Invalid email format!"));
     }
   }
 
   if (password) {
     if (!validator.isStrongPassword(password, { minLength: 6 })) {
-      return res.status(400).json({
-        message:
-          "Weak password (must contain lowercase, uppercase, numbers and symbols)!",
-      });
+      return next(
+        errorHandler(
+          400,
+          "Weak password (must contain lowercase, uppercase, numbers and symbols)!"
+        )
+      );
     }
   }
 
   try {
     const existingUser = await User.findOne({ $or: [{ username }, { email }] });
     if (existingUser) {
-      return res
-        .status(400)
-        .json({ message: "Username or Email already exists!" });
+      return next(errorHandler(400, "Username or Email already exists!"));
     }
 
     const hashedPassword = bcryptjs.hashSync(password, 10);
@@ -77,18 +76,18 @@ export const signin = async (req, res, next) => {
   const { email, password } = req.body;
 
   if (!email || !password || email === "" || password === "") {
-    return res.status(400).json({ message: "All fields are required!" });
+    return next(errorHandler(400, "All fields are required!"));
   }
 
   try {
     const validUser = await User.findOne({ email });
     if (!validUser) {
-      return res.status(401).json({ message: "Invalid email or password!" });
+      return next(errorHandler(400, "Invalid email or password!"));
     }
 
     const validPassword = bcryptjs.compareSync(password, validUser.password);
     if (!validPassword) {
-      return res.status(401).json({ message: "Invalid email or password!" });
+      return next(errorHandler(400, "Invalid email or password!"));
     }
 
     const token = jwt.sign({ id: validUser._id }, process.env.JWT_SECRET_KEY, {
