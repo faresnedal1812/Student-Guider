@@ -2,11 +2,13 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.route.js";
+import cookieParser from "cookie-parser";
 
 const app = express();
 dotenv.config({ quiet: true });
 
 app.use(express.json());
+app.use(cookieParser());
 
 mongoose
   .connect(process.env.MONGO_DB_URI)
@@ -19,11 +21,10 @@ mongoose
 
 app.use("/api/auth", authRoutes);
 
-
 app.use((err, req, res, next) => {
   if (err) {
-    const statusCode = err.statusCode;
-    const message = err.message;
+    const statusCode = err.statusCode || 500;
+    const message = err.message || "Internal server error";
     res.status(statusCode).json({
       success: false,
       statusCode,
