@@ -11,6 +11,9 @@ export const updateUser = async (req, res, next) => {
   if (req.user.id !== req.params.userId) {
     return next(errorHandler(401, "You are not allowed to update this user!"));
   }
+
+  console.log(req.user);
+
   if (
     (!req.body.username &&
       !req.body.email &&

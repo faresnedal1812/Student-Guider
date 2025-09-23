@@ -52,9 +52,13 @@ export const signup = async (req, res, next) => {
 
     const hashedPassword = bcryptjs.hashSync(password, 10);
     const newUser = new User({ username, email, password: hashedPassword });
-    const token = jwt.sign({ id: newUser._id }, process.env.JWT_SECRET_KEY, {
-      expiresIn: "1d",
-    });
+    const token = jwt.sign(
+      { id: newUser._id, role: newUser.role },
+      process.env.JWT_SECRET_KEY,
+      {
+        expiresIn: "1d",
+      }
+    );
 
     await newUser.save();
 
@@ -68,7 +72,7 @@ export const signup = async (req, res, next) => {
       })
       .json(rest);
   } catch (error) {
-    next(error)
+    next(error);
   }
 };
 
@@ -90,9 +94,13 @@ export const signin = async (req, res, next) => {
       return next(errorHandler(400, "Invalid email or password!"));
     }
 
-    const token = jwt.sign({ id: validUser._id }, process.env.JWT_SECRET_KEY, {
-      expiresIn: "1d",
-    });
+    const token = jwt.sign(
+      { id: validUser._id, role: validUser.role },
+      process.env.JWT_SECRET_KEY,
+      {
+        expiresIn: "1d",
+      }
+    );
 
     const { password: pass, ...rest } = validUser._doc;
 
@@ -104,7 +112,7 @@ export const signin = async (req, res, next) => {
       })
       .json(rest);
   } catch (error) {
-    next(error)
+    next(error);
   }
 };
 
@@ -163,7 +171,6 @@ export const google = async (req, res, next) => {
     next(error);
   }
 };
-
 
 export const signout = async (req, res, next) => {
   try {
