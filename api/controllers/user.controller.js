@@ -3,7 +3,26 @@ import validator from "validator";
 import bcryptjs from "bcryptjs";
 import User from "../models/user.model.js";
 
-export const YassenTest = (req, res, next) => {
+export const deleteUser = async (req, res, next) => {
+  if (req.user.role !== "admin" && req.user.id !== req.params.userId) {
+    return next(errorHandler(401, "You are not allowed to delete this user!"));
+  }
+  try {
+    await User.findByIdAndDelete(req.params.userId);
+    if (req.user.id === req.params.userId) {
+      res
+        .status(200)
+        .clearCookie("access_token")
+        .json("User has been deleted!");
+    } else {
+      res.status(200).json("User has been deleted!");
+    }
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const yassenTest = (req, res, next) => {
   res.status(200).json({ message: "Api is working successfully from yassen" });
 };
 
@@ -11,9 +30,6 @@ export const updateUser = async (req, res, next) => {
   if (req.user.id !== req.params.userId) {
     return next(errorHandler(401, "You are not allowed to update this user!"));
   }
-
-  console.log(req.user);
-
   if (
     (!req.body.username &&
       !req.body.email &&
@@ -79,3 +95,4 @@ export const updateUser = async (req, res, next) => {
     next(error);
   }
 };
+

@@ -1,9 +1,10 @@
 import express from "express";
-import { updateUser, YassenTest } from "../controllers/user.controller.js";
+import { updateUser , deleteUser , yassenTest } from "../controllers/user.controller.js";
 import { verifyToken } from "./../utils/verifyUser.js";
 
 const router = express.Router();
 
-router.get("/test", YassenTest);
+router.get("/test", yassenTest);
 router.put("/update-user/:userId", verifyToken, updateUser);
-export default router;
+router.delete("/deleteUser/:userId", verifyToken, deleteUser);
+export default router; 
